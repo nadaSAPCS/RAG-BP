@@ -1,0 +1,71 @@
+<mvc:View
+    controllerName="project1.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page id="page" title="Copilot Assistant">
+        <content>
+            <VBox class="sapUiSmallMargin" renderType="Bare">
+                <Title text="SAP Copilot Assistant" level="H3" />
+                <Text text="Stelle eine Anfrage zu Kunden oder Aufträgen." class="sapUiTinyMarginBottom" />
+
+                <TextArea
+                    id="promptInput"
+                    width="100%"
+                    rows="4"
+                    placeholder="z. B. Zeige offene Aufträge für Kunde Wind Power Plant oder Lege Kunde Müller an" />
+
+                <HBox class="sapUiSmallMarginTop sapUiTinyMarginBottom" renderType="Bare">
+                    <Button
+                        id="askButton"
+                        text="Senden"
+                        type="Emphasized"
+                        press=".onAsk" />
+                    <Button
+                        id="confirmButton"
+                        text="Bestätigen"
+                        type="Accept"
+                        visible="false"
+                        class="sapUiTinyMarginBegin"
+                        press=".onConfirm" />
+                </HBox>
+
+                <BusyIndicator
+                    id="busyIndicator"
+                    visible="false"
+                    class="sapUiSmallMarginTop" />
+
+                <Panel
+                    id="answerPanel"
+                    headerText="Antwort"
+                    expandable="true"
+                    expanded="true"
+                    class="sapUiSmallMarginTop">
+                    <content>
+                        <Text
+                            id="answerText"
+                            text="Noch keine Antwort."
+                            wrapping="true" />
+                    </content>
+                </Panel>
+
+                <Panel
+                    id="previewPanel"
+                    headerText="Preview"
+                    expandable="true"
+                    expanded="true"
+                    visible="false"
+                    class="sapUiSmallMarginTop">
+                    <content>
+                        <TextArea
+                            id="previewText"
+                            width="100%"
+                            rows="10"
+                            editable="false" />
+                    </content>
+                </Panel>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
